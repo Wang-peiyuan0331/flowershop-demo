@@ -1,0 +1,66 @@
+/* 花间集 · 全局样式：以淡粉为底，玫红为主色，整体圆角 + 大留白 */
+:root {
+  --flower-primary: #d94f72;
+  --flower-primary-light: #f7d9e2;
+  --flower-primary-dark: #b83a5b;
+  --flower-text: #2f2a2c;
+  --flower-text-secondary: #7d7478;
+  --flower-border: #f0e2e6;
+  --flower-bg: #fdf8f7;
+  --flower-radius: 14px;
+  --flower-shadow: 0 10px 30px rgba(217, 79, 114, 0.08);
+
+  /* 覆盖 Element Plus 主色，让按钮、输入框聚焦态与品牌玫红一致 */
+  --el-color-primary: #d94f72;
+  --el-color-primary-light-3: #e57e97;
+  --el-color-primary-light-5: #ee9fb2;
+  --el-color-primary-light-7: #f5c2ce;
+  --el-color-primary-light-8: #f8d5de;
+  --el-color-primary-light-9: #fceaf0;
+  --el-color-primary-dark-2: #b83a5b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  color: var(--flower-text);
+  background: var(--flower-bg);
+}
+
+a {
+  color: var(--flower-primary);
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.page-card {
+  background: #fff;
+  border-radius: var(--flower-radius);
+  box-shadow: var(--flower-shadow);
+  padding: 22px 24px;
+}
+
+.muted {
+  color: var(--flower-text-secondary);
+}
+
+.mt-16 {
+  margin-top: 16px;
+}
+
+.mt-24 {
+  margin-top: 24px;
+}

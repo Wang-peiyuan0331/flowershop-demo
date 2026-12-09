@@ -1,0 +1,91 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: flower-shop
+  # 数据源（★ 请把库名/密码改成你自己的）
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:flower_mange}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+  # 文件上传限制（商品主图/详情图）
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+# MyBatis-Plus
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: org.wpy.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    # 开发期打印 SQL，上线改为 org.apache.ibatis.logging.nologging.NoLoggingImpl
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      table-underline: true
+
+# JWT（★ 上线务必更换 secret-key，长度必须 >= 32 字节）
+jwt:
+  secret-key: ${JWT_SECRET:Vm91b3JkRmxvd2VyU2hvcEtleUZvckp3dFNpZ24xMjM0NTY3ODkwQWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXoxMjM0NTY=
+  expire-time: 86400000   # token 有效期：24 小时（毫秒）
+
+# 跨域放行（前端 Vue3 开发端口）
+cors:
+  # 本地开发地址，localhost 与 127.0.0.1 都放开，多个用英文逗号分隔（按 Origin 精确匹配，不支持通配）
+  allowed-origins: http://localhost:5173,http://127.0.0.1:5173
+
+# 系统内置账号初始化（仅在不存在 ADMIN 账号时创建一次，生产环境请务必改密码）
+app:
+  admin:
+    username: admin
+    password: Admin@123456
+    nickname: 平台管理员
+  # 图片上传目录与访问前缀（context-path 为 /api，故完整地址为 /api/upload/xxx.jpg）
+  upload:
+    dir: ./uploads
+    url-prefix: /api/upload
+
+logging:
+  level:
+    org.wpy: debug
+
+# 接口文档：Knife4j（OpenAPI 3）
+# 界面 http://localhost:8080/api/doc.html ；JSON http://localhost:8080/api/v3/api-docs
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  default-flat-param-object: true
+
+knife4j:
+  enable: true
+  # 生产环境可关掉：production: true（会屏蔽文档）
+  production: false
+  setting:
+    language: zh_cn
+    swagger-model-name: 数据模型
+    enable-footer: false
+    enable-open-api: true
+

@@ -1,0 +1,29 @@
+# 依赖与构建产物
+target/
+node_modules/
+dist/
+dist-ssr/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# 日志与临时文件
+*.log
+logs/
+*.tmp
+.DS_Store
+Thumbs.db
+
+# 本机环境覆盖（保留 .env.development）
+.env.local
+.env.*.local
+application-local.yml
+
+# 说明：flower-shop/uploads 为演示图片，故意入库以便开箱即用；
+# 你自己的正式环境请把该目录加入忽略，并改成对象存储。
